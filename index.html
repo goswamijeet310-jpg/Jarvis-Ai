@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JARVIS AI</title>
+<style>
+body {
+  margin: 0;
+  padding: 25px 15px;
+  background: radial-gradient(circle,#12365b,#020914);
+  color: white;
+  font-family: Arial,sans-serif;
+  text-align: center;
+}
+h1 {
+  color: #50caff;
+  letter-spacing: 5px;
+  text-shadow: 0 0 20px #168bff;
+}
+.status { color: #40e6b0; }
+.orb {
+  width: 140px;
+  height: 140px;
+  border: 3px solid #42bfff;
+  border-radius: 50%;
+  margin: 40px auto;
+  display: grid;
+  place-items: center;
+  font-size: 55px;
+  box-shadow: 0 0 30px #168bff;
+}
+button {
+  background: #087ac1;
+  color: white;
+  border: 1px solid #64ceff;
+  padding: 15px 24px;
+  border-radius: 30px;
+  font-size: 16px;
+  margin: 8px;
+}
+input {
+  width: 90%;
+  padding: 15px;
+  border-radius: 20px;
+  background: #0b2037;
+  color: white;
+  border: 1px solid #48baff;
+  margin-top: 20px;
+  font-size: 16px;
+}
+#reply {
+  background: #102a45;
+  padding: 20px;
+  border-radius: 15px;
+  margin: 25px auto;
+  max-width: 450px;
+  min-height: 40px;
+}
+</style>
+</head>
+<body>
+
+<h1>J.A.R.V.I.S</h1>
+<p class="status">● SYSTEM ONLINE</p>
+
+<div class="orb">◉</div>
+
+<p>PERSONAL AI ASSISTANT</p>
+
+<div id="reply">
+Hello! I am JARVIS. How can I help you?
+</div>
+
+<button onclick="listen()">🎤 TALK TO JARVIS</button>
+
+<br>
+
+<input id="command" placeholder="Type your command">
+
+<br>
+
+<button onclick="send()">SEND</button>
+
+<script>
+function speak(text) {
+  document.getElementById("reply").innerText = text;
+  speechSynthesis.cancel();
+  let msg = new SpeechSynthesisUtterance(text);
+  msg.lang = "en-IN";
+  speechSynthesis.speak(msg);
+}
+
+function answer(text) {
+  let q = text.toLowerCase();
+  let response;
+
+  if (q.includes("hello") || q.includes("hi")) {
+    response = "Hello! I am JARVIS. Ready to assist you.";
+  } else if (q.includes("your name")) {
+    response = "My name is JARVIS, your personal assistant.";
+  } else if (q.includes("how are you")) {
+    response = "All systems operational.";
+  } else if (q.includes("time")) {
+    response = "The time is " + new Date().toLocaleTimeString("en-IN");
+  } else if (q.includes("date")) {
+    response = "Today's date is " + new Date().toLocaleDateString("en-IN");
+  } else if (q.includes("thank")) {
+    response = "You are welcome!";
+  } else if (q.includes("bye")) {
+    response = "Goodbye! JARVIS is standing by.";
+  } else {
+    response = "I heard you say " + text + ". I am still learning.";
+  }
+
+  speak(response);
+}
+
+function send() {
+  let text = document.getElementById("command").value.trim();
+  if (text) answer(text);
+}
+
+function listen() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+  if (!SR) {
+    speak("Voice recognition is not supported. Please type your command.");
+    return;
+  }
+
+  let recognition = new SR();
+  recognition.lang = "en-IN";
+
+  document.getElementById("reply").innerText = "Listening...";
+
+  recognition.onresult = function(event) {
+    let text = event.results[0][0].transcript;
+    document.getElementById("command").value = text;
+    answer(text);
+  };
+
+  recognition.onerror = function() {
+    speak("Sorry, please try again.");
+  };
+
+  recognition.start();
+}
+</script>
+
+</body>
+</html>
